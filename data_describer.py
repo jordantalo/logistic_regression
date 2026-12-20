@@ -53,7 +53,9 @@ class DataDescriber:
 
             values.append(val)
 
-        if self.count == 0:
+        if self.count == 0 or self.count == 1:
+            self._set_nan()
+            self._save(feature_name=feature_name)
             return
 
         self.mean = sum / self.count
@@ -82,16 +84,28 @@ class DataDescriber:
         frac = pos - lo
         return values[lo] + (values[hi] - values[lo]) * frac
 
+    def _set_nan(self):
+        self.min = float("nan")
+        self.max = float("nan")
+        self.mean = float("nan")
+        self.std = float("nan")
+        self.first_quartile = float("nan")
+        self.second_quartile = float("nan")
+        self.third_quartile = float("nan")
+
 
     def _get_std(self, values: list[float]) -> float:
 
         std_sum: float = 0.0
 
+        if self.count == 1:
+            return float("nan")
+
         for i in range(self.count):
             xi: float = values[i]
             std_sum += (xi - self.mean) ** 2
 
-        self.std = math.sqrt(std_sum / self.count)
+        self.std = math.sqrt(std_sum / (self.count - 1))
 
     def _save(self, feature_name: str):
         
