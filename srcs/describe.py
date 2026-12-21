@@ -1,4 +1,4 @@
-from data_describer import DataDescriber
+from srcs.data_describer import DataDescriber
 
 import sys
 
@@ -16,14 +16,14 @@ def get_filename() -> str:
 
 def main():
 
-    #try:
-    filename: str = get_filename()
-    data_describer = DataDescriber(filename=filename)
-    print(data_describer.df.describe(include="all", exclude = None))
-    data_describer.display_describe()
+    try:
+        filename: str = get_filename()
+        data_describer = DataDescriber(filename=filename)
+        print(data_describer.df.describe(include="all", exclude = None))
+        data_describer.display_describe()
     
-    """ except Exception as e:
-        print("Error: ", e)"""
+    except Exception as e:
+        print("Error: ", e)
     
 
 if __name__ == '__main__':
