@@ -28,7 +28,7 @@ def load_courses(filename: str) -> CourseDataset:
         df_features=numeric_df,
         headers=numeric_df.columns.to_numpy(),
         distinct_houses=get_distinct_houses(houses),
-    )
+    )                                   
 
 def get_distinct_houses(houses: np.ndarray) -> list[str]:
 
