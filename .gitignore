@@ -1,4 +1,5 @@
 .venv/
+results/
 graphs/
 datasets/
 __pycache__/
